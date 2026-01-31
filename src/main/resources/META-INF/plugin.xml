@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<idea-plugin>
+    <id>com.example.sonidoerror</id>
+    <name>Sonido Error Lego</name>
+    <vendor email="support@example.com" url="https://www.example.com">Example</vendor>
+    <description><![CDATA[
+    Plugin que reproduce un sonido cuando ocurre un error al ejecutar código.
+    Detecta automáticamente los errores de compilación y ejecución.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectService serviceImplementation="com.example.sonido.ExecutionListenerService"/>
+    </extensions>
+
+    <listeners>
+        <listener class="com.example.sonido.GlobalExecutionListener"
+                  topic="com.intellij.execution.ExecutionListener"/>
+    </listeners>
+</idea-plugin>
